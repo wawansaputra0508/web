@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVisi – Solusi Digital Modern</title>
+    <style>
+        /* ==========================================
+           CSS RESET & VARIABEL
+        ========================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary:      #2563EB;
+            --primary-dark: #1D4ED8;
+            --secondary:    #10B981;
+            --dark:         #1E293B;
+            --gray:         #64748B;
+            --light:        #F8FAFC;
+            --white:        #FFFFFF;
+            --shadow:       0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--dark);
+            background: var(--light);
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           KOMPONEN UMUM
+        ========================================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 80px 24px;
+        }
+
+        .section-bg {
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 56px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            background: rgba(37,99,235,0.1);
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1.05rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .btn-outline {
+            border: 2px solid rgba(255,255,255,0.65);
+            color: var(--white);
+            background: transparent;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 16px rgba(37,99,235,0.35);
+        }
+
+        /* ==========================================
+           NAVBAR
+        ========================================== */
+        .navbar {
+            background: var(--white);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-logo span { color: var(--secondary); }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 4px;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 8px 16px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-menu a:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Hamburger Button */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: var(--dark);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        /* ==========================================
+           HERO SECTION
+        ========================================== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #7C3AED 100%);
+            color: var(--white);
+            padding: 100px 24px;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;           /* Flexbox Layout */
+            align-items: center;
+            gap: 64px;
+        }
+
+        .hero-text { flex: 1; }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            opacity: 0.88;
+            max-width: 480px;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-visual {
+            flex: 0 0 400px;
+            height: 300px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* ==========================================
+           FITUR SECTION — CSS GRID 3 kolom
+        ========================================== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);   /* Grid Layout */
+            gap: 28px;
+        }
+
+        .feature-card {
+            background: var(--light);
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 32px 28px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary), #7C3AED);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================
+           TENTANG SECTION — Grid 2 kolom
+        ========================================== */
+        .about-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .about-visual {
+            height: 380px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7rem;
+        }
+
+        .about-content h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .about-content p {
+            color: var(--gray);
+            margin-bottom: 14px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+
+        .stat-num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.88rem;
+            color: var(--gray);
+        }
+
+        /* ==========================================
+           LAYANAN SECTION — Grid 3 kolom
+        ========================================== */
+        .layanan-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .layanan-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .layanan-card:hover { transform: translateY(-5px); }
+
+        .layanan-thumb {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+        }
+
+        .thumb-blue   { background: linear-gradient(135deg,#DBEAFE,#BFDBFE); }
+        .thumb-green  { background: linear-gradient(135deg,#D1FAE5,#A7F3D0); }
+        .thumb-purple { background: linear-gradient(135deg,#EDE9FE,#DDD6FE); }
+
+        .layanan-body { padding: 24px; }
+
+        .layanan-body h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .layanan-body p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(37,99,235,0.1);
+            color: var(--primary);
+        }
+
+        /* ==========================================
+           KONTAK SECTION
+        ========================================== */
+        .kontak-bg {
+            background: var(--dark);
+            color: var(--white);
+        }
+
+        .kontak-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: start;
+        }
+
+        .kontak-info h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .kontak-info > p {
+            opacity: 0.7;
+            margin-bottom: 32px;
+        }
+
+        .kontak-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .kontak-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .kontak-item strong { display: block; font-size: 0.9rem; }
+        .kontak-item span { opacity: 0.65; font-size: 0.9rem; }
+
+        .kontak-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-field { display: flex; flex-direction: column; gap: 7px; }
+
+        .form-field label { font-size: 0.88rem; opacity: 0.8; }
+
+        .form-field input,
+        .form-field textarea {
+            padding: 13px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.07);
+            color: var(--white);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-field input::placeholder,
+        .form-field textarea::placeholder { opacity: 0.45; }
+
+        .form-field input:focus,
+        .form-field textarea:focus { border-color: var(--primary); }
+
+        .form-field textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* ==========================================
+           FOOTER
+        ========================================== */
+        .footer {
+            background: #0F172A;
+            color: rgba(255,255,255,0.55);
+            text-align: center;
+            padding: 22px 24px;
+            font-size: 0.88rem;
+        }
+
+        .footer strong { color: var(--white); }
+
+        /* ==========================================
+           MEDIA QUERIES — TABLET (769px – 1024px)
+        ========================================== */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            /* Navbar tetap horizontal */
+
+            /* Hero: kurangi gap dan ukuran font */
+            .hero-inner { gap: 40px; }
+            .hero-text h1 { font-size: 2.3rem; }
+            .hero-visual {
+                flex: 0 0 300px;
+                height: 250px;
+                font-size: 5rem;
+            }
+
+            /* Features: 2 kolom */
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+
+            /* About: tetap 2 kolom, kurangi gap */
+            .about-inner { gap: 40px; }
+            .about-visual { height: 300px; }
+
+            /* Layanan: 2 kolom */
+            .layanan-grid { grid-template-columns: repeat(2, 1fr); }
+
+            /* Kontak: tetap 2 kolom, kurangi gap */
+            .kontak-inner { gap: 40px; }
+        }
+
+        /* ==========================================
+           MEDIA QUERIES — MOBILE (≤ 768px)
+        ========================================== */
+        @media (max-width: 768px) {
+
+            /* NAVBAR: tampilkan hamburger, sembunyikan menu */
+            .nav-toggle { display: flex; }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 12px;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+                gap: 2px;
+            }
+
+            .nav-menu.open { display: flex; }
+
+            .nav-menu a { padding: 12px 16px; border-radius: 8px; }
+
+            /* HERO: susun vertikal (column) */
+            .hero { padding: 64px 24px; }
+
+            .hero-inner {
+                flex-direction: column;   /* ubah arah flexbox */
+                text-align: center;
+                gap: 36px;
+            }
+
+            .hero-text h1 { font-size: 2rem; }
+
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons { justify-content: center; }
+
+            .hero-visual {
+                flex: none;
+                width: 100%;
+                max-width: 300px;
+                height: 210px;
+                font-size: 4.5rem;
+            }
+
+            /* SECTIONS: kurangi padding */
+            .section { padding: 56px 20px; }
+
+            .section-title { font-size: 1.6rem; }
+
+            .section-header { margin-bottom: 36px; }
+
+            /* FEATURES: 1 kolom */
+            .features-grid { grid-template-columns: 1fr; }
+
+            /* ABOUT: tumpuk vertikal */
+            .about-inner {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .about-visual {
+                height: 220px;
+                font-size: 5rem;
+            }
+
+            .about-content h2 { font-size: 1.6rem; }
+
+            /* LAYANAN: 1 kolom */
+            .layanan-grid { grid-template-columns: 1fr; }
+
+            /* KONTAK: tumpuk vertikal */
+            .kontak-inner {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+
+            .kontak-info h2 { font-size: 1.7rem; }
+        }
+
+        /* ==========================================
+           MEDIA QUERIES — MOBILE KECIL (≤ 420px)
+        ========================================== */
+        @media (max-width: 420px) {
+            .hero-text h1 { font-size: 1.75rem; }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn { width: 100%; text-align: center; }
+
+            .stats { gap: 20px; }
+        }
+
+        /* ==========================================
+           AKSESIBILITAS: Reduced Motion
+        ========================================== */
+        @media (prefers-reduced-motion: reduce) {
+            .feature-card, .layanan-card, .btn { transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="#" class="nav-logo">Tech<span>Visi</span></a>
+        <button class="nav-toggle" onclick="toggleNav()" aria-label="Buka/tutup menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#fitur">Fitur</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+            <li><a href="#layanan">Layanan</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-text">
+            <h1>Solusi Digital untuk Bisnis Modern</h1>
+            <p>Kami membantu bisnis Anda bertumbuh dengan teknologi web terkini yang responsif, cepat, dan nyaman digunakan di semua perangkat.</p>
+            <div class="hero-buttons">
+                <a href="#layanan" class="btn btn-white">Lihat Layanan</a>
+                <a href="#kontak" class="btn btn-outline">Hubungi Kami</a>
+            </div>
+        </div>
+        <div class="hero-visual">💻</div>
+    </div>
+</section>
+
+<!-- ========== FITUR ========== -->
+<section class="section section-bg" id="fitur">
+    <div class="container">
+        <div class="section-header">
+            <span class="eyebrow">Keunggulan Kami</span>
+            <h2 class="section-title">Mengapa Memilih TechVisi?</h2>
+            <p class="section-subtitle">Kami menghadirkan solusi terbaik dengan teknologi terdepan untuk memastikan bisnis Anda selalu unggul di era digital.</p>
+        </div>
+        <!-- Grid 3 kolom → 2 kolom (tablet) → 1 kolom (mobile) -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Desain Responsif</h3>
+                <p>Tampilan sempurna di semua perangkat — dari smartphone hingga layar desktop besar.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Performa Tinggi</h3>
+                <p>Dioptimalkan untuk loading cepat dan pengalaman pengguna yang lancar di semua kondisi.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Keamanan Terjamin</h3>
+                <p>Sistem keamanan berlapis untuk melindungi data dan transaksi bisnis Anda setiap saat.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>UI/UX Modern</h3>
+                <p>Antarmuka yang intuitif dan menarik dirancang khusus sesuai kebutuhan pengguna Anda.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Analitik Real-time</h3>
+                <p>Dashboard lengkap untuk memantau performa bisnis secara real-time kapan saja.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>Dukungan 24/7</h3>
+                <p>Tim kami siap membantu kapan saja, memastikan bisnis berjalan tanpa hambatan.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== TENTANG ========== -->
+<section class="section" id="tentang">
+    <div class="container">
+        <!-- Grid 2 kolom → 1 kolom (mobile) -->
+        <div class="about-inner">
+            <div class="about-visual">🚀</div>
+            <div class="about-content">
+                <span class="eyebrow">Tentang Kami</span>
+                <h2>Berpengalaman dalam Transformasi Digital</h2>
+                <p>TechVisi adalah perusahaan teknologi yang berfokus pada pengembangan solusi digital inovatif. Dengan tim yang berpengalaman, kami telah membantu ratusan bisnis berkembang pesat di era digital.</p>
+                <p>Kami percaya teknologi yang tepat dapat mengubah cara bisnis beroperasi dan berinteraksi dengan pelanggannya secara fundamental.</p>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-num">200+</span>
+                        <span class="stat-label">Proyek Selesai</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">95%</span>
+                        <span class="stat-label">Klien Puas</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num">5+</span>
+                        <span class="stat-label">Tahun Pengalaman</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== LAYANAN ========== -->
+<section class="section section-bg" id="layanan">
+    <div class="container">
+        <div class="section-header">
+            <span class="eyebrow">Layanan</span>
+            <h2 class="section-title">Apa yang Kami Tawarkan</h2>
+            <p class="section-subtitle">Berbagai layanan profesional untuk memenuhi kebutuhan digital bisnis Anda dari A sampai Z.</p>
+        </div>
+        <!-- Grid 3 kolom → 2 kolom (tablet) → 1 kolom (mobile) -->
+        <div class="layanan-grid">
+            <div class="layanan-card">
+                <div class="layanan-thumb thumb-blue">🌐</div>
+                <div class="layanan-body">
+                    <h3>Pengembangan Web</h3>
+                    <p>Membangun website profesional yang responsif, cepat, dan dioptimalkan untuk mesin pencari.</p>
+                    <span class="badge">HTML · CSS · JavaScript</span>
+                </div>
+            </div>
+            <div class="layanan-card">
+                <div class="layanan-thumb thumb-green">📱</div>
+                <div class="layanan-body">
+                    <h3>Aplikasi Mobile</h3>
+                    <p>Mengembangkan aplikasi mobile yang intuitif untuk platform iOS dan Android.</p>
+                    <span class="badge">React Native · Flutter</span>
+                </div>
+            </div>
+            <div class="layanan-card">
+                <div class="layanan-thumb thumb-purple">☁️</div>
+                <div class="layanan-body">
+                    <h3>Cloud Solutions</h3>
+                    <p>Migrasi dan pengelolaan infrastruktur cloud yang aman, scalable, dan efisien.</p>
+                    <span class="badge">AWS · GCP · Azure</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== KONTAK ========== -->
+<section class="section kontak-bg" id="kontak">
+    <div class="container">
+        <!-- Grid 2 kolom → 1 kolom (mobile) -->
+        <div class="kontak-inner">
+            <div class="kontak-info">
+                <h2>Hubungi Kami</h2>
+                <p>Punya pertanyaan atau ingin memulai proyek bersama kami? Tim kami siap membantu Anda.</p>
+                <div class="kontak-item">
+                    <div class="kontak-icon">📍</div>
+                    <div>
+                        <strong>Alamat</strong>
+                        <span>Jl. Teknologi No. 1, Makassar, Sulawesi Selatan</span>
+                    </div>
+                </div>
+                <div class="kontak-item">
+                    <div class="kontak-icon">📧</div>
+                    <div>
+                        <strong>Email</strong>
+                        <span>info@techvisi.id</span>
+                    </div>
+                </div>
+                <div class="kontak-item">
+                    <div class="kontak-icon">📞</div>
+                    <div>
+                        <strong>Telepon</strong>
+                        <span>+62 812-3456-7890</span>
+                    </div>
+                </div>
+            </div>
+            <form class="kontak-form" onsubmit="return false">
+                <div class="form-field">
+                    <label>Nama Lengkap</label>
+                    <input type="text" placeholder="Masukkan nama Anda">
+                </div>
+                <div class="form-field">
+                    <label>Alamat Email</label>
+                    <input type="email" placeholder="nama@email.com">
+                </div>
+                <div class="form-field">
+                    <label>Pesan</label>
+                    <textarea placeholder="Tuliskan pesan Anda di sini..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Kirim Pesan &#8594;</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+    <p>&copy; 2026 <strong>TechVisi</strong> &mdash; Kelompok 3, Tugas Pemrograman Web &mdash; Dibuat dengan HTML, CSS &amp; Media Queries</p>
+</footer>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script>
+    // Toggle navigasi mobile
+    function toggleNav() {
+        const menu = document.getElementById('navMenu');
+        menu.classList.toggle('open');
+    }
+
+    // Tutup menu setelah klik tautan
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('navMenu').classList.remove('open');
+        });
+    });
+
+    // Tutup menu jika klik di luar navbar
+    document.addEventListener('click', (e) => {
+        const navbar = document.querySelector('.navbar');
+        if (!navbar.contains(e.target)) {
+            document.getElementById('navMenu').classList.remove('open');
+        }
+    });
+</script>
+
+</body>
+</html>
